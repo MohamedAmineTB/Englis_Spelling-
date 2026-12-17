@@ -133,8 +133,8 @@ form .primary{background:var(--ink);color:var(--paper);border-color:var(--ink);f
 .fb{min-height:110px;padding-top:18px}
 .pen{font-family:Caveat,cursive;color:var(--red);font-size:36px;line-height:1.1;margin:0 0 8px}
 .pen.good{color:var(--ok)}
-.diff{display:flex;flex-wrap:wrap;gap:2px;font:700 clamp(30px,7vw,42px) Inter,sans-serif;letter-spacing:.03em}
-.col{display:grid;grid-template-rows:1.3em 1.3em;text-align:center;min-width:.9em}
+.diff{display:flex;flex-wrap:wrap;gap:2px;font:700 clamp(20px,5.4vw,42px) Inter,sans-serif;letter-spacing:.03em}
+.col{display:grid;grid-template-rows:1.3em 1.3em;text-align:center;min-width:.8em}
 .col span{padding:0 1px}.col .t{color:var(--mute)}
 .sub-c .t,.del .t{color:var(--red);text-decoration:line-through 2px}
 .sub-c .c,.ins .c{color:var(--red);text-decoration:underline 3px;text-underline-offset:4px}
