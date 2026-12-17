@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Spelling Room</title>
+<meta name="description" content="Practise English spelling: hear a word, type it, and get letter-by-letter correction. 22 topics, 7,602 words with Arabic translations, definitions and examples.">
+<meta name="theme-color" content="#f4f1ea">
+<meta property="og:title" content="English Spelling Room">
+<meta property="og:description" content="Hear a word, type it, get letter-by-letter correction. 7,602 words in 22 topics.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@600&family=Noto+Naskh+Arabic:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+</head>
+<body>
+<div id="stage" aria-label="Topics"></div>
+
+<div class="top">
+  <span class="count"></span>
+  <div class="word">English<br>Spelling</div>
+  <button class="pill" id="openSet" type="button">Settings</button>
+</div>
+
+<div class="hero">
+  <h1><span class="ln"><span>Hear it.</span></span><span class="ln"><span>Spell it <span class="mini" id="mini" role="button" tabindex="0" aria-label="Shuffle the books"><i></i></span> right.</span></span></h1>
+  <p class="stat" id="counter"></p>
+  <p class="subl">Drag a book to the middle to open it or click on it</p>
+  <button class="blk" id="cta" type="button">See the books <span class="ar">→</span></button>
+</div>
+<div id="drop" aria-hidden="true"><span>Drop here to open</span></div>
+<div id="tip"></div>
+<div id="toast" role="status"></div>
+
+<button class="fctl" id="fClose" type="button" aria-label="Close">×</button>
+<div class="fctl" id="fNav"><button type="button" id="fPrev" aria-label="Previous topic">←</button><button type="button" id="fNext" aria-label="Next topic">→</button></div>
+<aside id="panel" aria-live="polite">
+  <span class="kick">Topic</span>
+  <h2 id="pTitle"></h2>
+  <p id="pAr" dir="rtl" lang="ar"></p>
+  <div class="meta"><div><b id="mWords"></b><span id="mUnit">words</span></div><div><b id="mPer">10</b><span>per test</span></div><div><b id="mRep">×3</b><span id="mRepL">each word</span></div><div><b id="mLast">–</b><span>last mark</span></div></div>
+  <p id="pNote"></p>
+  <div id="pCustom" hidden><label class="small" for="custom">Your words, one per line (or separated by commas)</label><textarea id="custom" placeholder="necessary&#10;rhythm&#10;colleague"></textarea></div>
+  <div class="row"><button class="blk" id="pStart" type="button">Start test <span class="ar">→</span></button><button class="out" id="pWords" type="button">See the words</button></div>
+  <ul id="pList" hidden></ul>
+</aside>
+
+<section id="shelfV" aria-label="All books">
+  <div class="sbar"><button class="pill" id="sBack" type="button">← Home</button><b class="cnt" id="sCnt"></b><button class="pill" id="openSet4" type="button">Settings</button></div>
+  <div id="sStage" aria-label="Books on the shelf"><div class="sz" id="sz"></div></div>
+  <div id="sProbe"></div>
+  <button class="sar" id="sL" type="button" aria-label="Previous book">←</button>
+  <button class="sar r" id="sR" type="button" aria-label="Next book">→</button>
+  <div id="sCap" aria-live="polite"><div class="m"><span id="sT"></span></div><div class="m"><span id="sA" dir="rtl" lang="ar"></span></div><div class="m"><span id="sN"></span></div><button class="blk" id="sOpen" type="button">Open this book <span class="ar">→</span></button></div>
+</section>
+
+<section id="groups" hidden aria-label="Choose a group">
+  <div class="tbar">
+    <button class="pill" id="gBack" type="button">← Topics</button>
+    <span class="tname"><i></i><b id="gTitle"></b></span>
+    <button class="pill" id="openSet3" type="button">Settings</button>
+  </div>
+  <div class="wrapG">
+    <h2 class="gh">Choose a group</h2>
+    <p class="help" id="gHelp"></p>
+    <div class="ggrid" id="ggrid"></div>
+  </div>
+  <div class="gbar" id="gbar" hidden aria-live="polite">
+    <div><b id="gName"></b><p id="gInfo"></p><div class="chips" id="gWords"></div></div>
+    <button class="blk" type="button" id="gStart"></button>
+  </div>
+</section>
+
+<section id="test" hidden aria-label="Dictation test">
+  <div class="tbar">
+    <button class="pill" id="back" type="button">← Topics</button>
+    <span class="tname"><i></i><b id="tTitle"></b></span>
+    <button class="pill" id="openSet2" type="button">Settings</button>
+  </div>
+  <div class="wrapT">
+    <div class="page">
+      <div class="ptop">
+        <span class="cnt" id="count">Word 1 of 30</span>
+        <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+        <span class="score" id="score">0 right</span>
+      </div>
+      <div class="listen">
+        <button class="play" id="play" type="button" aria-label="Play the word">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" id="slow">Play slowly</button>
+        <button type="button" class="mean" id="meanBtn">Meaning · المعنى</button>
+      </div>
+      <form id="form" autocomplete="off">
+        <label class="vh" for="answer">Type the word you hear</label>
+        <input id="answer" type="text" placeholder="Write here" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">
+        <button class="primary" id="check" type="submit">Check</button>
+        <button class="ghost" id="skip" type="button">Show me</button>
+      </form>
+      <div class="fb" id="fb" aria-live="polite"></div>
+      <div class="meanbox" id="meanbox" aria-live="polite" hidden>
+        <p class="arx" id="ar" dir="rtl" lang="ar"></p>
+        <p class="def" id="def"></p>
+        <p class="ex" id="ex"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog id="set" aria-labelledby="set-h">
+  <div class="sp">
+    <div class="phead"><h2 id="set-h">Settings</h2><button class="xbtn" type="button" id="closeSet" aria-label="Close settings">×</button></div>
+
+    <section class="sblock" aria-labelledby="v-h">
+      <div class="sl"><h3 id="v-h">Voice</h3><p class="help">Pick who reads the words. Voices marked Clear are the easiest to understand. Tap Hear to listen first.</p></div>
+      <div class="sc">
+        <div class="seg" id="vTabs" role="group" aria-label="Accent"></div>
+        <div class="vlist" id="voiceList" role="radiogroup" aria-labelledby="v-h"></div>
+        <p class="help" id="voiceNote" style="margin-top:10px"></p>
+      </div>
+    </section>
+
+    <section class="sblock" aria-labelledby="s-h">
+      <div class="sl"><h3 id="s-h">Speed</h3><p class="help">How fast each word is read.</p></div>
+      <div class="sc"><div class="speed" id="speed"></div></div>
+    </section>
+
+    <section class="sblock" aria-labelledby="h-h">
+      <div class="sl"><h3 id="h-h">History</h3><p class="help">Every test you finished: the book, the group and your mark.</p></div>
+      <div class="sc"><button class="blk" type="button" id="openHist">Open history <span class="hcount" id="hcount"></span></button></div>
+    </section>
+  </div>
+</dialog>
+
+<dialog id="histD" aria-labelledby="hd-h">
+  <div class="sp">
+    <div class="phead"><h2 id="hd-h">History</h2><button class="xbtn" type="button" id="closeHist" aria-label="Close history">×</button></div>
+    <p class="help" id="histNote" style="margin-top:12px"></p>
+    <div class="shelf" id="hist"></div>
+    <div id="hlist" style="margin-top:20px"></div>
+  </div>
+</dialog>
+
+<script src="js/app.js"></script>
+</body>
+</html>
