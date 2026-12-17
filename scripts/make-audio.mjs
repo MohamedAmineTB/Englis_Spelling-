@@ -19,7 +19,7 @@ const arg = n => process.argv.includes(n) ? process.argv[process.argv.indexOf(n)
 const dry = process.argv.includes('--dry'), limit = +(arg('--limit') || Infinity);
 
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); // same rule as the page
-const words = Object.keys(JSON.parse(fs.readFileSync('dict.json', 'utf8')));
+const words = Object.keys(JSON.parse(fs.readFileSync('data/dict.json', 'utf8')));
 fs.mkdirSync('audio', { recursive: true });
 const todo = words.filter(w => !fs.existsSync(`audio/${slug(w)}.mp3`)).slice(0, limit);
 console.log(`${words.length} words, ${words.length - todo.length} done, ${todo.length} to make${dry ? ' (dry run)' : ''}.`);

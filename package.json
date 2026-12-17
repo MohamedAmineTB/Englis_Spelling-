@@ -1,0 +1,14 @@
+{
+  "name": "english-spelling-room",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spelling trainer for English learners: hear a word, type it, get letter-by-letter correction.",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test tests/spelling.test.js",
+    "check": "node --check src/js/spelling.js && node --check src/js/app.js && node -e \"JSON.parse(require('fs').readFileSync('data/dict.json','utf8'))\"",
+    "audio": "node scripts/make-audio.mjs",
+    "start": "npx serve ."
+  }
+}
