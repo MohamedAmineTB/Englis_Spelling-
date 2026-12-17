@@ -455,7 +455,7 @@ const META = {
 };
 const KEYS = Object.keys(META);
 const count = k => wordsFor(k).length;
-$('counter').textContent = `${KEYS.length - 3} topics · ${new Set(Object.values(LISTS).flat()).size.toLocaleString('en')} words`;
+$('counter').textContent = `${KEYS.length - 3} topics · ${(Math.floor(new Set(Object.values(LISTS).flat()).size / 1000) * 1000).toLocaleString('en')}+ words`;
 
 const TILTS = [-16, 12, -8, 15, -13, 9, -18, 11, -6, 17, -12, 7];
 const stage = $('stage');
